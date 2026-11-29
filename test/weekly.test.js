@@ -15,6 +15,9 @@ const draft =
   "# 测试周报 & 中文\n\n## 本周导读\n\n这是测试内容。\n\n## 好文章\n\n### [原文](https://example.com)\n\n值得阅读。\n";
 test("真实周日及跨年周期", () => {
   assert.equal(weekly.period("2027-01-03"), "2026-12-28 — 2027-01-03");
+  const html = weekly.render(draft.replace("测试周报 & 中文", "本周简报"), "2027-01-03");
+  assert.match(html, /<title>2026 年第 53 周简报<\/title>/);
+  assert.match(html, /<h1>2026 年第 53 周简报<\/h1>/);
   for (const bad of ["2026-02-30", "2026-11-04", "../../x"])
     assert.throws(() => weekly.period(bad));
 });
@@ -22,7 +25,7 @@ test("周报初始化按刊物顺序创建六个空栏目", (t) => {
   const dir = weekly.init(fixture(t), id);
   const source = fs.readFileSync(path.join(dir, "draft.md"), "utf8");
   assert.deepEqual(source.trimEnd().split("\n\n"), [
-    "# 本周简报", "## 本周焦点", "## 模型与产品", "## 行业大事记",
+    "# 2026 年第 45 周简报", "## 本周焦点", "## 模型与产品", "## 行业大事记",
     "## 科技与开源", "## 好文章", "## 工具与项目",
   ]);
 });
@@ -141,6 +144,7 @@ test("整理只去除完整重复条目，保留同链接不同正文和代码�
     id,
   );
   assert.equal(result.removed.length, 1);
+  assert.ok(result.text.startsWith("# 2026 年第 45 周简报\n"));
   assert.deepEqual(result.columns, ["好文章", "项目"]);
   assert.ok(result.text.includes(entry));
   assert.ok(result.text.includes(different));
@@ -185,7 +189,7 @@ test("脚本整理不修改素材，不覆盖人工编辑，显式重做备份�
   );
 });
 
-test("整理旧三栏空稿时仅接受原始模板，保留编辑过的空栏", (t) => {
+test("整理旧空稿时接受三栏和六栏原始模板，保留编辑过的空栏", (t) => {
   const { draft: prepare } = require("../lib/draft");
   const root = fixture(t);
   const dir = weekly.init(root, id);
@@ -198,9 +202,11 @@ test("整理旧三栏空稿时仅接受原始模板，保留编辑过的空栏",
   assert.throws(() => prepare(root, id), /人工编辑/);
   assert.equal(fs.readFileSync(target, "utf8"), edited);
 
-  fs.writeFileSync(target, legacy);
-  assert.deepEqual(prepare(root, id).columns, ["文章"]);
-  assert.match(fs.readFileSync(target, "utf8"), /原始素材。/);
+  for (const template of [legacy, weekly.draftTemplate(id).replace(/^# .+/, "# 本周简报")]) {
+    fs.writeFileSync(target, template);
+    assert.deepEqual(prepare(root, id).columns, ["文章"]);
+    assert.match(fs.readFileSync(target, "utf8"), /原始素材。/);
+  }
 });
 
 test("阅读排版保留原文换行，外链显示为原链接并新开标签", () => {
