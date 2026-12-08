@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>AI 协作开发提示词操作手册</title>
-<meta name="description" content="通过可交互的场景地图与流程图，查找、复制并实践 AI 协作开发的 13 项操作。">
+<meta name="description" content="按开发或写作场景查找 AI 协作提示词。开发手册包含 14 项操作，写作指南涵盖构思、大纲、初稿和编辑。">
 <style>
 :root {
   color-scheme: light dark;
@@ -51,6 +51,14 @@ code { font: .9em var(--mono); padding: .07em .27em; border-radius: 3px; backgro
 .mast nav { display: flex; gap: clamp(.85rem, 2vw, 2rem); font-size: .88rem; color: var(--secondary); }
 .mast nav a { text-decoration: none; padding-block: .5rem; }
 .mast nav a:hover, .identity:hover { text-decoration: underline; }
+.scene-tabs { display: flex; gap: 1.4rem; border-bottom: 1px solid var(--line); }
+.scene-tabs a { display: inline-flex; align-items: center; min-height: 2.85rem; padding-inline: .35rem; border-bottom: 3px solid transparent; color: var(--secondary); font-weight: 640; text-decoration: none; }
+.scene-tabs a[aria-selected="true"] { border-color: var(--accent); color: var(--accent); }
+.scene-tabs a:hover { color: var(--accent); }
+#development, #writing { scroll-margin-top: 8rem; }
+#development:focus-visible, #writing:focus-visible { outline: none; }
+#development:focus-visible h1, #writing:focus-visible [aria-current="step"] { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .18em; }
+@media print { .scene-tabs { display: none; } }
 .hero { display: grid; grid-template-columns: minmax(16rem,.76fr) minmax(0,1.62fr); align-items: center; gap: clamp(1.5rem, 4vw, 4.8rem); padding: clamp(2rem,4.1vw,4rem) 0; }
 .hero-copy h1 { font-size: clamp(2.65rem,4.5vw,4.6rem); letter-spacing: -.035em; line-height: 1.16; font-weight: 780; }
 .hero-copy h1 span { display: block; }
@@ -176,7 +184,7 @@ th:first-child, td:first-child { padding-left: 0; }
   .nav-group { margin-bottom: .6rem; }
   .nav-more { display: flex; flex-wrap: wrap; }
   .reader { padding-top: 1rem; }
-  .op .copy { min-height: 2.5rem; }
+  .op .copy, .writing-step .copy { min-height: 2.5rem; }
   #index-table, #index-table tbody { display: block; }
   #index-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   #index-table tr { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .25rem .5rem; padding: .65rem 0; border-bottom: 1px solid var(--line); }
@@ -486,6 +494,31 @@ th:first-child, td:first-child { padding-left: 0; }
   .reference { margin: .9rem 0; }
   details::details-content { display: contents; content-visibility: visible; }
 }
+.writing-layout { width: min(100%, 47rem); margin-inline: auto; padding: clamp(1.8rem, 4.1vw, 4rem) 0; }
+.writing-overview { margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.writing-overview ol { --step-size: 2rem; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0 0 1.1rem; border-bottom: 1px solid var(--line); list-style: none; }
+.writing-overview li { position: relative; min-width: 0; }
+.writing-overview li:not(:last-child)::after { content: ""; position: absolute; top: calc(var(--step-size) / 2); left: calc(50% + var(--step-size) / 2 + .3rem); width: calc(100% - var(--step-size) - .6rem); border-top: 1px solid var(--rule); pointer-events: none; }
+.writing-overview a { display: grid; justify-items: center; gap: .38rem; padding-bottom: .2rem; color: var(--secondary); font-size: .94rem; text-decoration: none; }
+.writing-step-number { display: grid; place-items: center; width: var(--step-size); height: var(--step-size); border: 1px solid var(--rule); border-radius: 50%; background: var(--paper); font: 650 .9rem/1 var(--mono); }
+.writing-overview a:hover { color: var(--accent); }
+.writing-overview a[aria-current="step"] { color: var(--accent); font-weight: 700; }
+.writing-overview a[aria-current="step"] .writing-step-number { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.writing-step, .writing-step h2 { scroll-margin-block-start: 7rem; }
+.writing-step:not([hidden]) ~ .writing-step:not([hidden]) { border-top: 1px solid var(--line); margin-top: 2.3rem; padding-top: 1.8rem; }
+.writing-step h2 { font-size: clamp(1.4rem, 2.15vw, 2rem); letter-spacing: -.025em; }
+.writing-step h2 span { color: var(--accent); font: 680 .78em var(--mono); }
+.writing-step p { margin-top: .95rem; line-height: 1.85; }
+.writing-step .prompt { margin-top: 1rem; padding: .85rem 1.2rem 1.1rem; border-radius: 8px; background: #1c302f; color: #f2f5e7; }
+@media print {
+  .writing-layout { width: 100%; padding: 0; }
+  .writing-overview { margin-bottom: 1rem; }
+  .writing-overview nav { display: none; }
+  .writing-step[hidden] { display: block !important; }
+  .writing-step + .writing-step { margin-top: 1.5rem; }
+  .writing-step h2 { break-after: avoid; }
+  .writing-step .prompt { color: black; background: white; border: 1px solid #aaa; }
+}
 .hero-copy p span { display: inline-block; }
 .atlas-map .atlas-preview-label { display: grid; grid-template-columns: auto 1fr; gap: .15rem .65rem; align-items: baseline; }
 .atlas-map .atlas-outcome { grid-column: 2; color: var(--muted); font: .85rem/1.6 var(--sans); }
@@ -511,14 +544,19 @@ th:first-child, td:first-child { padding-left: 0; }
 <div class="shell">
   <header class="mast" id="top">
     <a class="identity" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true" fill="none"><path d="M3 23h6c5 0 4-14 11-14h7M3 23h6c6 0 6-5 12-5h6" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"/><circle cx="26.5" cy="9" r="2.6" fill="currentColor"/><circle cx="26.5" cy="18" r="2.6" fill="currentColor"/></svg>技术与提示词</a>
-    <nav aria-label="页内导航"><a href="#scenes">场景地图</a><a href="#manual">操作手册</a><a href="#howto">使用说明</a></nav>
+    <nav id="development-shortcuts" aria-label="开发手册页内导航"><a href="#scenes">场景地图</a><a href="#manual">操作手册</a><a href="#howto">使用说明</a></nav>
   </header>
+  <div class="scene-tabs" aria-label="使用场景">
+    <a id="development-tab" href="#development">开发</a>
+    <a id="writing-tab" href="#writing">写作</a>
+  </div>
   <main>
+    <div id="development" tabindex="0" aria-labelledby="development-tab">
     <div class="hero">
       <div class="hero-copy">
         <h1><span>AI 协作开发</span><span>提示词手册</span></h1>
         <p><span>从手头的问题找到提示词，</span><span>再按流程执行和验收。</span></p>
-        <a class="jump-library" href="#manual">浏览 13 项操作<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v11m-4-4 4 4 4-4"/></svg></a>
+        <a class="jump-library" href="#manual">浏览 14 项操作<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 2v11m-4-4 4 4 4-4"/></svg></a>
       </div>
 <section id="scenes" class="atlas-map" aria-labelledby="atlas-map-title">
   <div class="atlas-map-header">
@@ -534,8 +572,9 @@ th:first-child, td:first-child { padding-left: 0; }
         <text x="69" y="32" class="atlas-stage-letter" aria-hidden="true">A</text>
         <text x="86" y="33" class="atlas-stage-name" aria-hidden="true">开工前</text>
         <path class="atlas-trace" data-trace="a1" d="M151 32H155Q159 32 163 36L169 42Q173 46 179 46H189Q196 46 199 40L206 27" aria-hidden="true"/>
-        <path class="atlas-trace" data-trace="a2" d="M151 32H155Q159 32 163 36L169 42Q173 46 179 46H370Q377 46 380 40L387 27" aria-hidden="true"/>
-        <path class="atlas-trace" data-trace="a3" d="M151 32H155Q159 32 163 36L169 42Q173 46 179 46H544Q551 46 554 40L561 27" aria-hidden="true"/>
+        <path class="atlas-trace" data-trace="a2" d="M151 32H155Q159 32 163 36L169 42Q173 46 179 46H330Q337 46 340 40L347 27" aria-hidden="true"/>
+        <path class="atlas-trace" data-trace="a3" d="M151 32H155Q159 32 163 36L169 42Q173 46 179 46H456Q463 46 466 40L473 27" aria-hidden="true"/>
+        <path class="atlas-trace" data-trace="a4" d="M151 32H155Q159 32 163 36L169 42Q173 46 179 46H582Q589 46 592 40L599 27" aria-hidden="true"/>
         <a href="#a1" class="atlas-node" data-scene="a1" aria-label="模型知识有多新，A1 判断模型的知识范围">
           <rect class="atlas-hit" x="195" y="7" width="128" height="36" rx="5"/>
           <circle class="atlas-node-outer" cx="206" cy="26" r="5"/>
@@ -543,16 +582,22 @@ th:first-child, td:first-child { padding-left: 0; }
           <text class="atlas-node-label" x="218" y="27">模型知识有多新</text>
         </a>
         <a href="#a2" class="atlas-node" data-scene="a2" aria-label="需求说不清，A2 目标对齐">
-          <rect class="atlas-hit" x="376" y="7" width="98" height="36" rx="5"/>
-          <circle class="atlas-node-outer" cx="387" cy="26" r="5"/>
-          <circle class="atlas-node-inner" cx="387" cy="26" r="2"/>
-          <text class="atlas-node-label" x="399" y="27">需求说不清</text>
+          <rect class="atlas-hit" x="336" y="7" width="98" height="36" rx="5"/>
+          <circle class="atlas-node-outer" cx="347" cy="26" r="5"/>
+          <circle class="atlas-node-inner" cx="347" cy="26" r="2"/>
+          <text class="atlas-node-label" x="359" y="27">需求说不清</text>
         </a>
         <a href="#a3" class="atlas-node" data-scene="a3" aria-label="接手陌生项目，A3 生成项目 Wiki">
-          <rect class="atlas-hit" x="550" y="7" width="113" height="36" rx="5"/>
-          <circle class="atlas-node-outer" cx="561" cy="26" r="5"/>
-          <circle class="atlas-node-inner" cx="561" cy="26" r="2"/>
-          <text class="atlas-node-label" x="573" y="27">接手陌生项目</text>
+          <rect class="atlas-hit" x="462" y="7" width="113" height="36" rx="5"/>
+          <circle class="atlas-node-outer" cx="473" cy="26" r="5"/>
+          <circle class="atlas-node-inner" cx="473" cy="26" r="2"/>
+          <text class="atlas-node-label" x="485" y="27">接手陌生项目</text>
+        </a>
+        <a href="#a4" class="atlas-node" data-scene="a4" aria-label="想把任务做深，A4 深化任务">
+          <rect class="atlas-hit" x="588" y="7" width="113" height="36" rx="5"/>
+          <circle class="atlas-node-outer" cx="599" cy="26" r="5"/>
+          <circle class="atlas-node-inner" cx="599" cy="26" r="2"/>
+          <text class="atlas-node-label" x="611" y="27">想把任务做深</text>
         </a>
       </g>
       <g class="atlas-branch atlas-route-b" data-map-branch="b" role="group" aria-label="执行中">
@@ -657,17 +702,19 @@ th:first-child, td:first-child { padding-left: 0; }
       <div id="atlas-mobile-a" class="atlas-mobile-group atlas-route-a" data-mobile-group="a" role="group" aria-label="开工前">
         <h3>开工前</h3>
         <div class="atlas-mobile-tree">
-          <svg class="atlas-mobile-lines" width="77" height="126" viewBox="0 0 77 126" aria-hidden="true">
-            <path class="atlas-mobile-track" data-trace="a1" d="M21 63H29Q41 63 41 51V33Q41 21 53 21H76"/>
-            <path class="atlas-mobile-track" data-trace="a2" d="M21 63H76"/>
-            <path class="atlas-mobile-track" data-trace="a3" d="M21 63H29Q41 63 41 75V93Q41 105 53 105H76"/>
-            <circle class="atlas-stage-ring" cx="12" cy="63" r="10"/>
-            <text class="atlas-stage-letter" x="12" y="63">A</text>
+          <svg class="atlas-mobile-lines" width="77" height="168" viewBox="0 0 77 168" aria-hidden="true">
+            <path class="atlas-mobile-track" data-trace="a1" d="M21 84H29Q41 84 41 72V33Q41 21 53 21H76"/>
+            <path class="atlas-mobile-track" data-trace="a2" d="M21 84H29Q39 84 39 74V73Q39 63 49 63H76"/>
+            <path class="atlas-mobile-track" data-trace="a3" d="M21 84H29Q39 84 39 94V95Q39 105 49 105H76"/>
+            <path class="atlas-mobile-track" data-trace="a4" d="M21 84H29Q41 84 41 96V135Q41 147 53 147H76"/>
+            <circle class="atlas-stage-ring" cx="12" cy="84" r="10"/>
+            <text class="atlas-stage-letter" x="12" y="84">A</text>
           </svg>
           <ul>
             <li><a class="atlas-mobile-node" data-scene="a1" href="#a1" aria-label="模型知识有多新，A1 判断模型的知识范围"><span class="atlas-mobile-dot" aria-hidden="true"></span><span>模型知识有多新</span></a></li>
             <li><a class="atlas-mobile-node" data-scene="a2" href="#a2" aria-label="需求说不清，A2 目标对齐"><span class="atlas-mobile-dot" aria-hidden="true"></span><span>需求说不清</span></a></li>
             <li><a class="atlas-mobile-node" data-scene="a3" href="#a3" aria-label="接手陌生项目，A3 生成项目 Wiki"><span class="atlas-mobile-dot" aria-hidden="true"></span><span>接手陌生项目</span></a></li>
+            <li><a class="atlas-mobile-node" data-scene="a4" href="#a4" aria-label="想把任务做深，A4 深化任务"><span class="atlas-mobile-dot" aria-hidden="true"></span><span>想把任务做深</span></a></li>
           </ul>
         </div>
       </div>
@@ -753,6 +800,7 @@ th:first-child, td:first-child { padding-left: 0; }
           <li><a href="#a1"><span class="k">A1</span> 判断模型的知识范围</a></li>
           <li><a href="#a2"><span class="k">A2</span> 目标对齐</a></li>
           <li><a href="#a3"><span class="k">A3</span> 生成项目 Wiki</a></li>
+          <li><a href="#a4"><span class="k">A4</span> 深化任务</a></li>
         </ol>
       </div>
       <div class="nav-group B">
@@ -894,6 +942,23 @@ th:first-child, td:first-child { padding-left: 0; }
           <li>之后代码有改动，按 index.md 的目录索引，只让 AI 更新受影响的页面。</li>
         </ol>
         <p class="check"><strong>验收</strong> index.md 的架构图能正常渲染；抽查的行号引用准确；每条 TODO-VERIFY 都有处理结论。</p>
+      </article>
+
+      <article class="op" id="a4" tabindex="-1">
+        <header><span class="pill">A4</span><h3>深化任务</h3><span class="freq">按需</span></header>
+        <p class="scene">目标已经明确，但你还不清楚内行会查什么材料、用什么方法、怎样验证结果。先贴出原任务提示词，再发送下面这段话。</p>
+        <figure class="prompt">
+          <figcaption>提示词</figcaption>
+          <pre>我想要这个任务的更深入版本，而非更大版本。在重写它之前：
+（1）说出此领域顶尖专业人士会做而我未要求的事情；
+（2）指出他们会从哪些最原始素材开始，而不是那些已经为我消化处理过的内容；
+（3）列举他们将使用的具体方法和工具；
+（4）说明除了你或我，还有什么能证明结果是正确的。
+
+然后根据这些重写我的提示，以精确要求这些内容。</pre>
+        </figure>
+        <p class="note"><strong>示例</strong> 「分析首页为什么加载慢」可以写成「用浏览器开发者工具记录首页首次加载的网络瀑布图，指出哪些请求拖慢了首屏显示，并写出另一人能在相同条件下复测的步骤。」</p>
+        <p class="check"><strong>验收</strong> 重写后的任务保留原目标和范围。另一位执行者能据此找到一手材料，选用具体方法和工具，并独立核对结果。</p>
       </article>
     </section>
 
@@ -1247,6 +1312,7 @@ th:first-child, td:first-child { padding-left: 0; }
             <tr class="A"><td><a href="#a1"><span class="k">A1</span> 判断模型的知识范围</a></td><td>不确定模型知道多新的东西</td><td>换模型时</td></tr>
             <tr class="A"><td><a href="#a2"><span class="k">A2</span> 目标对齐</a></td><td>需求复杂，担心理解偏差</td><td>较复杂的任务</td></tr>
             <tr class="A"><td><a href="#a3"><span class="k">A3</span> 生成项目 Wiki</a></td><td>接手陌生项目，或看不懂 AI 生成的代码</td><td>接手时，改动后增补</td></tr>
+            <tr class="A"><td><a href="#a4"><span class="k">A4</span> 深化任务</a></td><td>目标明确，想把任务做深</td><td>按需</td></tr>
             <tr class="B"><td><a href="#b1"><span class="k">B1</span> 前端品质标杆</a></td><td>做前端页面</td><td>前端任务</td></tr>
             <tr class="B"><td><a href="#b2"><span class="k">B2</span> 用一句话提炼核心</a></td><td>输出发散、抓不住重点</td><td>按需</td></tr>
             <tr class="B"><td><a href="#b3"><span class="k">B3</span> 提高投入度</a></td><td>模型敷衍、偷工减料</td><td>按需</td></tr>
@@ -1291,10 +1357,159 @@ th:first-child, td:first-child { padding-left: 0; }
     </details>
       </div>
     </section>
+    </div>
+    <section id="writing" class="writing-panel" tabindex="0" aria-labelledby="writing-tab">
+      <div class="writing-layout">
+        <div class="writing-overview">
+          <nav aria-label="写作步骤">
+            <ol>
+              <li><a href="#writing-ideas"><span class="writing-step-number">1</span> 构思</a></li>
+              <li><a href="#writing-outline"><span class="writing-step-number">2</span> 大纲</a></li>
+              <li><a href="#writing-draft"><span class="writing-step-number">3</span> 初稿</a></li>
+              <li><a href="#writing-edit"><span class="writing-step-number">4</span> 编辑</a></li>
+            </ol>
+          </nav>
+        </div>
+        <div class="writing-steps">
+          <section class="writing-step" id="writing-ideas" aria-labelledby="writing-ideas-title">
+            <h2 id="writing-ideas-title"><span>1.</span> 先想清楚要说什么。</h2>
+            <p>把零碎想法一股脑倒给 AI，最后加上一句提示词来让它帮你梳理清楚：</p>
+            <figure class="prompt">
+              <figcaption>追问写作意图</figcaption>
+              <pre>先别替我写任何正文。请用你的话复述一遍我的想法，指出我漏掉的盲区，再像个挑剔的读者一样反驳我，帮我逼问清楚这篇文章到底写给谁看、想让他们读完做什么。</pre>
+            </figure>
+            <figure class="prompt">
+              <figcaption>梳理观点和读者</figcaption>
+              <pre>我想写关于【主题】的内容，但我还不清楚自己到底想说什么。请帮我弄明白我自己的想法、立场和观点。
+时不时用你自己的话把我的想法复述给我，让我看清自己真正想表达什么。
+指出我可能忽略的角度，并像一个持怀疑态度的读者那样质疑我。
+一定要和我一起确定：读者是谁，为什么要让他们读这篇文章，我们希望他们读完做什么。现在先不要替我写任何正文。
+我的想法是：【把零散的想法直接贴进来或口述】</pre>
+            </figure>
+          </section>
+          <section class="writing-step" id="writing-outline" aria-labelledby="writing-outline-title">
+            <h2 id="writing-outline-title"><span>2.</span> 让 AI 出几个版本的大纲。</h2>
+            <p>接下来别急着让它写正文，让它围绕这个核心意思，分别用：<strong>倒金字塔（最重要的信息放最前面）、讲故事或问题与解法</strong>等不同路数。给你列三四个一句话大纲，标出每节读完读者应该知道什么、有什么感受，从中挑一副最顺眼的骨架。</p>
+            <figure class="prompt">
+              <figcaption>比较文章结构</figcaption>
+              <pre>我想表达的是【你的主要观点】。
+请为这篇文章提出三到四种结构方案，每种用不同的思路，比如倒金字塔、讲故事、先提出问题再给出解决办法。
+每种方案里，每一部分用一句话列出大纲，并说明读者读完这一部分应该知道什么、有什么感受。
+先不要写正文。</pre>
+            </figure>
+          </section>
+          <section class="writing-step" id="writing-draft" aria-labelledby="writing-draft-title">
+            <h2 id="writing-draft-title"><span>3.</span> 自己写一版“垃圾初稿”</h2>
+            <p>到了真正落笔写初稿这一步，把 AI 晾在一边，哪怕敲得再烂也得自己动手。</p>
+            <p>如果你对着屏幕憋不出来，可以试试前《纽约客》撰稿人 Adam Davidson 的写作技巧：把初稿标题写成《去你大爷的，某某编辑》，某某就是你编辑的名字。</p>
+            <p>一定要自己写一遍垃圾初稿，因为要通过这个过程把脑子里模糊的念头整理成句子，这样能倒逼着把主题想清楚。</p>
+            <p>如果你把这一步外包给 AI，单看文字也许很优美，但是你跳过了自己思考的过程。</p>
+          </section>
+          <section class="writing-step" id="writing-edit" aria-labelledby="writing-edit-title">
+            <h2 id="writing-edit-title"><span>4.</span> 新开会话，让 AI 当编辑。</h2>
+            <p>写完初稿，新开对话，把初稿发过去直接问:</p>
+            <figure class="prompt">
+              <figcaption>听读者反馈</figcaption>
+              <pre>读完你觉得我想表达什么？哪几段无聊到你想直接跳过？哪里比喻俗套或者逻辑断了？</pre>
+            </figure>
+            <figure class="prompt">
+              <figcaption>标出冗词和过渡句</figcaption>
+              <pre>按照 作家斯蒂芬·金“二稿等于初稿删掉 10%” 的规矩，标出全文所有的“可能”“非常”，以及只用来预告下一句的废话过渡句。</pre>
+            </figure>
+            <figure class="prompt">
+              <figcaption>调整句子节奏</figcaption>
+              <pre>遇到怎么读都拗口的句子，也别让它通篇重写，单把那几句拎出来说：“这段节奏不好，给我五个更顺畅的改写版本。”</pre>
+            </figure>
+            <p>一篇文章越重要，就越少让 AI 替自己写句子，AI 给的改写只当参考。</p>
+            <figure class="prompt">
+              <figcaption>通读草稿</figcaption>
+              <pre>请像第一次读到这篇文章的读者一样读我的草稿，然后告诉我：你在哪里读迷糊了？
+你认为我在主张什么？你会跳过哪一段？哪里语法别扭、比喻用得太多，或者读起来不顺？
+把每一处含糊其辞的话、每一个“非常”、每一句只是在预告下一句的话都标出来。</pre>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 <div id="feedback" class="sr-only" role="status"></div>
 <script>
+(() => {
+  const list = document.querySelector('.scene-tabs');
+  const tabs = [...list.querySelectorAll('a')];
+  const panels = tabs.map(tab => document.getElementById(tab.hash.slice(1)));
+  const shortcuts = document.getElementById('development-shortcuts');
+  const skip = document.querySelector('.skip-link');
+  const stepNav = document.querySelector('#writing nav');
+  const steps = [...stepNav.querySelectorAll('a')].map(link => {
+    const section = document.getElementById(link.hash.slice(1));
+    link.setAttribute('aria-controls', section.id);
+    return { link, section };
+  });
+  const developmentTitle = document.title;
+  list.setAttribute('role', 'tablist');
+  tabs.forEach((tab, i) => {
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panels[i].id);
+    panels[i].setAttribute('role', 'tabpanel');
+  });
+
+  function syncScene() {
+    const target = document.getElementById(location.hash.slice(1));
+    const scene = panels.find(panel => panel.contains(target)) || panels[0];
+    tabs.forEach((tab, i) => {
+      const selected = panels[i] === scene;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      panels[i].hidden = !selected;
+    });
+    const writing = scene.id === 'writing';
+    document.title = writing ? '写作 · 技术与提示词' : developmentTitle;
+    shortcuts.hidden = writing;
+    skip.href = writing ? '#writing' : '#manual';
+    skip.textContent = writing ? '跳到写作正文' : '跳到操作手册';
+    if (writing) {
+      const current = steps.find(step => step.section.contains(target)) || steps[0];
+      for (const step of steps) {
+        step.section.hidden = step !== current;
+        if (step === current) step.link.setAttribute('aria-current', 'step');
+        else step.link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  function activate(link) {
+    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+    syncScene();
+    link.focus({ preventScroll: true });
+  }
+  for (const navigation of [list, stepNav]) {
+    navigation.addEventListener('click', event => {
+      const link = event.target.closest('a');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activate(link);
+    });
+  }
+  list.addEventListener('keydown', event => {
+    const index = tabs.indexOf(event.target);
+    if (index < 0) return;
+    const next = {
+      ArrowRight: (index + 1) % tabs.length,
+      ArrowLeft: (index + tabs.length - 1) % tabs.length,
+      Home: 0,
+      End: tabs.length - 1,
+      ' ': index
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    activate(tabs[next]);
+  });
+  window.addEventListener('hashchange', syncScene);
+  syncScene();
+})();
+
 (() => {
   const map = document.querySelector('.atlas-map#scenes');
   if (!map) return;
@@ -1317,6 +1532,7 @@ th:first-child, td:first-child { padding-left: 0; }
     a1: '用带日期的问题交叉核对，确定哪些信息要另查文档。',
     a2: '让模型先复述目标与约束，核对后再开始执行。',
     a3: '按源码生成架构图和模块索引，标出尚待核实的地方。',
+    a4: '把一手材料、具体方法和独立验证写进原任务提示词。',
     b1: '先设定页面品质标准，再逐轮查看模型的自查与修改。',
     b2: '把指定对象的核心意思压缩成一句话。',
     b3: '提醒模型完成遗漏的工作，反复敷衍时补充验收条件。',
@@ -1540,7 +1756,7 @@ th:first-child, td:first-child { padding-left: 0; }
   }
   function reveal(hash) {
     const target = document.getElementById(hash.slice(1));
-    if (!target) return;
+    if (!target || !target.closest('#development') || target.id === 'development') return;
     let article = target.closest('article.op');
     if (target.matches('.stage')) article = target.querySelector('article:not([hidden])') || target.querySelector('article');
     if (article) {
@@ -1605,11 +1821,12 @@ th:first-child, td:first-child { padding-left: 0; }
     const pre = box.querySelector('pre');
     const caption = box.querySelector('figcaption');
     const description = caption.textContent.trim();
-    const id = box.closest('.op').id.toUpperCase();
+    const operation = box.closest('.op');
+    const id = operation ? operation.id.toUpperCase() : box.closest('.writing-step').querySelector('h2').textContent;
     const action = pre.closest('details') ? '复制全文' : '复制';
     const label = action + ' · ' + id + ' ' + description;
     const text = pre.textContent;
-    const placeholders = [...new Set(text.match(/\{[^{}\n]+\}/g) || [])];
+    const placeholders = [...new Set(text.match(/\{[^{}\n]+\}|【[^【】\n]+】/g) || [])];
     const button = document.createElement('button');
     button.type = 'button';
     button.className = 'copy';
@@ -1622,7 +1839,7 @@ th:first-child, td:first-child { padding-left: 0; }
       button.classList.remove('done');
       try {
         await navigator.clipboard.writeText(text);
-        button.textContent = placeholders.length ? '已复制 · 替换 ' + placeholders.join('、') : '已复制';
+        button.textContent = operation && placeholders.length ? '已复制 · 替换 ' + placeholders.join('、') : '已复制';
         button.classList.add('done');
         button.setAttribute('aria-label', button.textContent + ' · ' + id);
         feedback.textContent = id + ' 已复制。' + (placeholders.length ? '记得替换 ' + placeholders.join('、') + '。' : '');
