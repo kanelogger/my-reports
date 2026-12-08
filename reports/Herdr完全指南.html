@@ -8,7 +8,7 @@
 :root{
   --bg:#0c0e12; --bg-soft:#10141a; --panel:#12161d; --panel-2:#171c26; --panel-3:#1c2230;
   --border:#232b3a; --border-soft:#1b2230;
-  --text:#e8eaf0; --text-2:#9aa3b2; --text-3:#5c6577;
+  --text:#e8eaf0; --text-2:#9aa3b2; --text-3:#8590a2;
   --green:#4ade80; --amber:#fbbf24; --purple:#a78bfa; --blue:#60a5fa; --red:#f87171;
   --mono:ui-monospace,"Cascadia Code","JetBrains Mono","SF Mono",Consolas,"Courier New",monospace;
   --sans:-apple-system,"SF Pro Text","PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
@@ -38,7 +38,6 @@ code,kbd,pre,.mono{font-family:var(--mono)}
   font-family:var(--mono);font-weight:700;font-size:18px;color:var(--green);
   background:linear-gradient(180deg,#141a12,#0e130e);
   border:1px solid #1f3526;border-radius:8px;padding:3px 10px;line-height:1.4;
-  text-shadow:0 0 12px rgba(74,222,128,.5);
 }
 .brand-title{font-size:16px;font-weight:650;letter-spacing:.02em;white-space:nowrap}
 .brand-sub{font-size:12px;color:var(--text-3);white-space:nowrap}
@@ -77,7 +76,7 @@ code,kbd,pre,.mono{font-family:var(--mono)}
 /* ============ 布局 ============ */
 .container{max-width:1240px;margin:0 auto;padding:28px 24px 120px}
 .view-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
-@media(max-width:920px){.view-grid{grid-template-columns:1fr}.side{position:static!important}}
+@media(max-width:920px){.view-grid{grid-template-columns:minmax(0,1fr)}.side{position:static!important}}
 .side{position:sticky;top:76px}
 
 /* ============ 学习路径：大纲 ============ */
@@ -220,6 +219,7 @@ kbd{
   position:relative;transition:border-color .15s ease;
 }
 .codeblock:hover{border-color:#31405a}
+#unit-project-agents .codeblock,#cat-project-agents .codeblock{white-space:pre-wrap;overflow-wrap:anywhere}
 .codeblock .lang{
   position:absolute;top:8px;right:12px;font-size:10.5px;color:var(--text-3);
   letter-spacing:.1em;text-transform:uppercase;
@@ -373,6 +373,11 @@ mark{background:rgba(251,191,36,.3);color:#ffe9b8;border-radius:3px;padding:0 1p
    数据：学习路径（忠实整理自《分屏不提供隔离：一篇讲透 Herdr 多智能体工作台》）
    块类型: p / list / tip / warn / cmds / keys / code / table / steps
 ================================================================ */
+var projectAgentPrompts = [
+  {n:"刚开始，了解能力边界", code:"读取 ~/.config/herdr-app/AGENTS.md，告诉我你能做什么、不能做什么。", d:"Herdr App 启动时会生成这份说明。"},
+  {n:"在当前项目启动审阅 Agent", code:"在当前项目、当前环境起一个 review agent，把它发现的问题告诉我。", d:"需要限定审阅范围时，可以补上“只审阅当前 git diff”。"},
+  {n:"把计划交给实现 Agent", code:"为 {plan} 开一个 work，在上面启动 implementer agent，把任务交给它。", d:"将 {plan} 换成实际计划。如果需要独立的分支和工作目录，把“开一个 work”写成“创建一个 Git worktree”。"}
+];
 var STAGES = [
 { id:"s1", num:"01", name:"入门", color:"#4ade80",
   desc:"理解对象模型，完成安装、第一次启动与分离重连。",
@@ -472,6 +477,12 @@ var STAGES = [
     {t:"warn", x:"<strong>执行 Herdr 控制命令的 Agent 必须运行在 Herdr 管理的窗格中。</strong>控制前先检查；检查失败就停止控制操作，从 Herdr 窗格重新启动 Agent。不要手工设置 HERDR_ENV 绕过检查。"},
     {t:"code", lang:"bash", title:"控制前检查", text:'test "${HERDR_ENV:-}" = 1'}
   ]},
+  { id:"project-agents", title:"用 Herdr 启动项目 Agent", tag:"case", blocks:[
+    {t:"p", x:"在 Herdr App 的项目终端里，把下面的提示词发给当前 Agent。review agent 负责审阅，implementer agent 负责实现。"},
+    {t:"steps", items:projectAgentPrompts.map(function(prompt){
+      return {x:prompt.n + "。" + prompt.d, code:{text:prompt.code}};
+    })}
+  ]},
   { id:"u8", title:"派工：分屏、启动、提交、读取", tag:"core", blocks:[
     {t:"p", x:"最省事的方式是把<strong>位置、角色、任务和边界</strong>一次说清："},
     {t:"code", lang:"text", title:"派工提示模板", text:"使用 Herdr Skill，在当前项目目录的相邻窗格启动一个 Codex Reviewer。\n保持当前焦点。让它只读审阅当前 diff，对照需求检查遗漏和错误路径，\n报告文件、行号、触发条件与影响，不修改文件。\n等待状态变化后读取结果；遇到 blocked，先说明它在等待什么。"},
@@ -548,7 +559,7 @@ var STAGES = [
 ];
 
 /* ================================================================
-   数据：速查手册（12 大类）
+   数据：速查手册
    条目: {n:名称, c:命令, k:快捷键, code:代码, d:说明, kw:关键词}
 ================================================================ */
 var CATS = [
@@ -566,6 +577,7 @@ var CATS = [
   {n:"窗格命令 vs Agent 命令", d:"shell、测试、服务器、CI 监视器用 pane 命令；需要 Agent 身份或生命周期状态时用 agent 命令", kw:"pane agent 分工 命令选择"},
   {n:"脚本 ID 原则", d:"创建命令返回 JSON，必须从响应读取新窗格 ID，不能按侧边栏顺序猜测；窗格移动后 ID 可能变化，应使用新响应中的 ID", kw:"json pane_id 自动化 脚本"}
 ]},
+{ id:"project-agents", name:"启动项目 Agent", color:"#fbbf24", entries:projectAgentPrompts },
 { id:"keys", name:"键位与鼠标", color:"#60a5fa", entries:[
   {n:"前缀键", k:"ctrl+b", d:"默认前缀；prefix+v 表示先按 Ctrl+B 松开再按 v", kw:"prefix 前缀"},
   {n:"查看当前键位", k:"prefix+?", d:"查看当前生效的键位", kw:"帮助"},
