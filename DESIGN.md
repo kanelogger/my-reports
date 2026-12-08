@@ -52,7 +52,7 @@
 **Color Rules:**
 - 页面与组件中禁止硬编码 hex，一律 `var(--x)` 引用
 - `rgba()` 一律使用 `<color>-rgb` 三元组 + 透明度，如 `rgba(var(--text-rgb), .07)`
-- 全页仅一个强调色（accent 靛蓝），只出现在：eyebrow、时间线圆点、H2 下划线、日期 hover、箭头 hover、聚光灯
+- 全页使用靛蓝强调色点缀 eyebrow、时间线圆点、H2 下划线、已置顶图钉、悬停反馈与卡片聚光灯。
 - 语义色（success/warning/error）为预留，当前页面不使用
 
 ## 3. Typography Rules
@@ -86,7 +86,7 @@
 ## 4. Component Stylings
 
 ### Buttons
-本页无按钮组件（归档页无 CTA）。若未来加入，状态规范：
+报告卡片旁的图钉是独立的切换按钮。它以 `aria-pressed` 表示置顶状态，并在键盘操作时显示焦点环。置顶的报告集中在月份时间线之前，取消置顶后回到原位置。
 ```css
 /* default */      /* surface bg + border + accent 文字 */
 /* hover */        /* surface-hover + translateY(-1px) */

@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "lib/indexes.js"
+        ],
+        "createdAt": "2026-12-08T01:38:40.393Z",
+        "reason": "项目设计规范：DESIGN.md 第 3 节明确指定报告索引使用 Inter 搭配 Noto Sans SC，原模板已采用该字体。"
+      }
+    ]
+  }
+}

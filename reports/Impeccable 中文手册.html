@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Impeccable 中文手册。按开发流程使用，按功能查找指令，附可复制的 Codex 示例。">
+  <title>Impeccable 中文手册</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f8f5ed;
+      --surface: #fffdf8;
+      --ink: #241b22;
+      --muted: #605251;
+      --accent: #873341;
+      --accent-dark: #692430;
+      --blush: #f3e5e1;
+      --rule: #d9ccc3;
+      --control: #a58b80;
+      --mono: ui-monospace, "SFMono-Regular", Consolas, "PingFang SC", monospace;
+      --title: Georgia, "Kaiti SC", "Songti SC", "Noto Serif CJK SC", "STSong", serif;
+      --gutter: clamp(1.15rem, 4vw, 3.8rem);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    ::selection { color: var(--ink); background: #eac4c7; }
+    html { scroll-padding-block-start: 1rem; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1rem/1.75 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+      overflow-wrap: anywhere;
+    }
+    a { color: var(--accent-dark); text-underline-offset: .22em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :where(a, button, input, select, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    h1, h2, h3, h4, p, ol, ul { margin-block-start: 0; }
+    h1, h2 {
+      font-family: var(--title);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -.025em;
+    }
+    h2 { margin-block-end: .6em; font-size: clamp(2rem, 1.6rem + 1.5vw, 3.15rem); }
+    h3 { margin-block-end: .55em; font-size: 1.32rem; line-height: 1.35; }
+    h4 { margin-block-end: .55em; line-height: 1.45; }
+    p { margin-block-end: .85rem; }
+    :where(p, li) { max-inline-size: 72ch; }
+    :where(ul, ol) { padding-inline-start: 1.45em; }
+    li + li { margin-block-start: .42em; }
+    code { font-family: var(--mono); font-size: .88em; font-variant-ligatures: none; }
+    :not(pre) > code {
+      background: var(--blush);
+      color: var(--accent-dark);
+      padding: .08em .23em;
+      border-radius: .2em;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+    strong { font-weight: 700; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .frame { max-inline-size: 87rem; margin-inline: auto; padding-inline: var(--gutter); }
+    .skip {
+      position: absolute;
+      z-index: 3;
+      inset-block-start: .5rem;
+      inset-inline-start: .5rem;
+      padding: .55rem .85rem;
+      background: var(--surface);
+      transform: translateY(-150%);
+    }
+    .skip:focus { transform: none; }
+    .masthead {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .15rem 1rem;
+      align-items: center;
+      border-block-end: 1px solid var(--rule);
+      padding-block: .8rem;
+      font-size: .83rem;
+    }
+    .masthead a { display: inline-flex; align-items: center; min-block-size: 2rem; text-decoration: none; }
+    .masthead a:hover { text-decoration: underline; }
+    .masthead .brand { color: var(--ink); font-weight: 740; }
+    .masthead p { margin: 0; color: var(--muted); }
+    .cover {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(15rem, 1fr);
+      gap: clamp(1.8rem, 7vw, 7rem);
+      align-items: end;
+      padding-block: clamp(2.65rem, 7vw, 6rem) clamp(2.3rem, 5vw, 4.8rem);
+      border-block-end: 2px solid var(--ink);
+    }
+    h1 { margin-block-end: .28em; font-size: clamp(2.5rem, 1rem + 5.2vw, 6rem); }
+    h1 span { display: block; }
+    h1 span + span { font-size: .54em; margin-block-start: .36em; }
+    .cover-note { margin: 1.35rem 0 0; color: var(--muted); max-inline-size: 35em; }
+    .cover-links { display: grid; gap: 0; border-block-start: 1px solid var(--control); }
+    .cover-links a {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: .12rem 1rem;
+      padding: .85rem .85rem .85rem .65rem;
+      border-block-end: 1px solid var(--control);
+      text-decoration: none;
+    }
+    .cover-links a:hover, .cover-links a:focus-visible { background: var(--blush); }
+    .cover-links strong { grid-column: 1; color: var(--ink); font-size: 1.1rem; }
+    .cover-links small { grid-column: 1; color: var(--muted); font-size: .83rem; }
+    .cover-links .arrow {
+      grid-column: 2;
+      grid-row: 1 / 3;
+      inline-size: .56rem;
+      block-size: .56rem;
+      border-inline-end: 2px solid currentColor;
+      border-block-end: 2px solid currentColor;
+      transform: translateY(-.15rem) rotate(45deg);
+    }
+    .body-grid {
+      display: grid;
+      grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 4.5rem);
+      align-items: start;
+    }
+    .contents {
+      position: sticky;
+      inset-block-start: 1rem;
+      max-block-size: calc(100dvh - 2rem);
+      overflow: auto;
+      padding: .1rem .85rem .6rem 0;
+      margin-block-start: 2.2rem;
+      border-inline-end: 1px solid var(--rule);
+      scrollbar-width: thin;
+    }
+    .contents ul { list-style: none; padding: 0; margin: 0; }
+    .contents li + li { margin: 0; }
+    .contents a {
+      display: block;
+      padding: .3rem .55rem;
+      border-inline-start: 2px solid transparent;
+      text-decoration: none;
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .contents a:hover, .contents a[aria-current] {
+      color: var(--accent-dark);
+      background: var(--blush);
+      border-inline-start-color: var(--accent);
+    }
+    .contents .part {
+      margin-block-start: .45rem;
+      color: var(--ink);
+      font-size: .95rem;
+      font-weight: 730;
+    }
+    .contents li ul { padding-inline-start: .4rem; margin-block: .15rem .45rem; }
+    .manual { min-inline-size: 0; padding-block-start: 2.5rem; }
+    .chapter-intro { color: var(--muted); font-size: 1.05rem; }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      margin-block: 1.6rem 0;
+      padding: 0;
+      background: var(--blush);
+      border-block: 1px solid var(--control);
+    }
+    .flow li {
+      display: flex;
+      align-items: stretch;
+      max-inline-size: none;
+      margin: 0;
+      border-inline-start: 1px solid var(--rule);
+    }
+    .flow li:first-child { border-inline-start: 0; }
+    .flow a {
+      display: flex;
+      align-items: baseline;
+      gap: .4em;
+      min-block-size: 2.7rem;
+      padding: .6rem .55rem;
+      inline-size: 100%;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: .86rem;
+      font-weight: 650;
+    }
+    .flow a:hover { background: var(--surface); text-decoration: underline; }
+    .flow a span { color: var(--accent-dark); font: .76rem var(--mono); }
+    .step { padding-block: 1.55rem 1.7rem; border-block-end: 1px solid var(--rule); }
+    .step:last-child { border-block-end: 0; padding-block-end: 0; }
+    .step-title { display: flex; gap: .65em; align-items: baseline; }
+    .step-number { color: var(--accent-dark); font: 650 .83rem var(--mono); }
+    .action-list { display: grid; gap: .78rem; margin-block-end: 1rem; padding-inline-start: 1.45rem; }
+    .action-list li { margin: 0; }
+    .decision {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-block: 1px solid var(--rule);
+      background: var(--surface);
+      margin-block: 1rem;
+    }
+    .decision > div { padding: .95rem 1rem; }
+    .decision > div + div { border-inline-start: 1px solid var(--rule); }
+    .decision h4 { margin: 0 0 .35em; }
+    .decision p { margin: 0; }
+    .snippet { margin-block: 1rem; border: 1px solid var(--rule); background: var(--surface); }
+    .snippet-label {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: .25rem .75rem;
+      min-block-size: 2.35rem;
+      padding: .2rem .85rem;
+      color: var(--muted);
+      background: var(--blush);
+      font-size: .82rem;
+    }
+    .snippet-action { display: inline-flex; align-items: center; gap: .55rem; }
+    .snippet pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 0;
+      padding: .65rem .85rem .8rem;
+      line-height: 1.65;
+    }
+    .snippet pre code { color: var(--ink); font-size: .91rem; }
+    .copy-button, .reset-button {
+      border: 1px solid var(--control);
+      border-radius: .25rem;
+      min-block-size: 1.85rem;
+      padding: .11rem .55rem;
+      background: var(--surface);
+      color: var(--accent-dark);
+      font-size: .83rem;
+    }
+    .copy-button:hover, .reset-button:hover { background: var(--blush); }
+    .check, .source-line { font-size: .9rem; color: var(--muted); }
+    .check { margin-block: 1rem .5rem; }
+    .check strong { color: var(--accent-dark); margin-inline-end: .55em; }
+    .source-line { margin-block-end: 0; }
+    .reference { margin-block-start: 2.6rem; padding-block-start: 1.9rem; border-block-start: 2px solid var(--ink); }
+    .filter-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) auto;
+      gap: .8rem;
+      align-items: end;
+      border-block: 1px solid var(--rule);
+      padding: .95rem;
+      margin-block: 1.25rem .6rem;
+      background: var(--blush);
+    }
+    .field label { display: block; margin-block-end: .28rem; font-size: .86rem; font-weight: 650; }
+    .field :where(input, select), .reset-button { min-block-size: 2.5rem; }
+    .field :where(input, select) {
+      inline-size: 100%;
+      padding: .3rem .55rem;
+      border: 1px solid var(--control);
+      border-radius: .25rem;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: .94rem;
+    }
+    input::placeholder { color: var(--muted); opacity: 1; }
+    .filter-status { color: var(--muted); font-size: .87rem; margin: .25rem 0 1rem; }
+    .command-group { margin-block-start: 1.5rem; }
+    .group-heading {
+      display: flex;
+      align-items: baseline;
+      gap: .6em;
+      margin: 0;
+      padding: 0 0 .65rem;
+      border-block-end: 1px solid var(--control);
+    }
+    .group-heading span { font-size: .78rem; font-weight: 550; color: var(--muted); }
+    .command {
+      display: grid;
+      grid-template-columns: minmax(7.75rem, 10rem) minmax(0, 1fr);
+      gap: .35rem 1rem;
+      padding: .8rem .35rem;
+      border-block-end: 1px solid var(--rule);
+    }
+    .command h4, .command p { margin: 0; }
+    .command h4 code { background: none; padding: 0; font-size: 1em; }
+    .command h4 a { text-decoration: none; }
+    .command h4 a:hover { text-decoration: underline; }
+    .command p { font-size: .93rem; }
+    .command .example {
+      display: block;
+      inline-size: fit-content;
+      margin-block-start: .35rem;
+      line-height: 1.55;
+      background: var(--blush);
+    }
+    .command:target, .step:target .step-title { background: var(--blush); }
+    .sources { margin-block: 2.7rem 3rem; border-block-start: 1px solid var(--rule); padding-block-start: 1.5rem; }
+    .sources h2 { font-size: 1.8rem; }
+    .sources li { font-size: .9rem; }
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .5rem 1.5rem;
+      border-block-start: 1px solid var(--rule);
+      padding-block: 1rem 1.6rem;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    .footer p { margin: 0; }
+
+    @media (max-width: 65rem) {
+      .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .flow li:nth-child(3n + 1) { border-inline-start: 0; }
+      .flow li:nth-child(n + 4) { border-block-start: 1px solid var(--rule); }
+    }
+    @media (max-width: 53rem) {
+      .body-grid { display: block; }
+      .contents { display: none; }
+      .cover { gap: 2rem; }
+    }
+    @media (max-width: 45rem) {
+      .cover { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 39rem) {
+      .cover-note { margin-block-start: .9rem; }
+      .cover-links a { padding-block: .65rem; }
+      .manual { padding-block-start: 1.8rem; }
+      .decision { grid-template-columns: 1fr; }
+      .decision > div + div { border-inline-start: 0; border-block-start: 1px solid var(--rule); }
+      .filter-panel { grid-template-columns: minmax(0, 1fr) auto; }
+      .field:first-child { grid-column: 1 / -1; }
+      .command { grid-template-columns: 1fr; }
+    }
+    @media (pointer: coarse) {
+      :where(.field input, .field select, .reset-button, .copy-button, .flow a, .masthead a) {
+        min-block-size: 2.75rem;
+      }
+    }
+    @media print {
+      :root { --paper: white; --ink: #161616; --surface: white; --blush: #f5f5f5; }
+      .frame { padding: 0; }
+      .body-grid, .cover { display: block; }
+      .cover { padding-block: .7rem; }
+      h1 { font-size: 2.8rem; }
+      h2 { font-size: 1.8rem; }
+      .manual { padding-block-start: .8rem; }
+      .contents, .cover-links, .filter-panel, .filter-status, .copy-button, .skip, .footer a { display: none !important; }
+      .command-group[hidden] { display: block !important; }
+      .command[hidden] { display: grid !important; }
+      .command, .snippet { break-inside: avoid; }
+      h2, h3, h4 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#title">跳到正文</a>
+
+  <div class="frame">
+    <header class="masthead" id="top">
+      <a class="brand" href="#title">Impeccable 中文手册</a>
+      <p>Codex 示例 · <a href="#sources">依据与适用版本</a></p>
+    </header>
+
+    <main>
+      <div class="cover">
+        <div>
+          <h1 id="title" tabindex="-1"><span lang="en">Impeccable</span><span>界面设计与改稿手册</span></h1>
+          <p class="cover-note">用 Impeccable 给 Coding Agent 提供产品与设计约束。第一次做界面，按流程走一遍。已有明确任务，直接查指令和示例。</p>
+        </div>
+        <nav class="cover-links" aria-label="手册入口">
+          <a href="#workflow"><strong>操作手册</strong><small>从安装、选方案到改稿和验收</small><span class="arrow" aria-hidden="true"></span></a>
+          <a href="#reference"><strong>功能速查</strong><small>按任务查指令、作用和写法</small><span class="arrow" aria-hidden="true"></span></a>
+        </nav>
+      </div>
+
+      <div class="body-grid">
+        <nav class="contents" aria-label="本页目录">
+          <ul>
+            <li><a class="part" href="#workflow">操作手册</a>
+              <ul>
+                <li><a href="#setup">安装和确认</a></li>
+                <li><a href="#context">记录项目上下文</a></li>
+                <li><a href="#design">确定新界面方案</a></li>
+                <li><a href="#refine">评审和修改已有界面</a></li>
+                <li><a href="#iterate">在浏览器里比较方案</a></li>
+                <li><a href="#verify">验收和维护</a></li>
+              </ul>
+            </li>
+            <li><a class="part" href="#reference">功能速查</a>
+              <ul>
+                <li><a href="#create">创建与规划</a></li>
+                <li><a href="#evaluate">评审与检查</a></li>
+                <li><a href="#visual">视觉与表达</a></li>
+                <li><a href="#simplify">理解与适配</a></li>
+                <li><a href="#quality">健壮性与交付</a></li>
+                <li><a href="#system">上下文和浏览器迭代</a></li>
+                <li><a href="#maintenance">维护与检测</a></li>
+              </ul>
+            </li>
+            <li><a class="part" href="#sources">依据与适用版本</a></li>
+          </ul>
+        </nav>
+
+        <div class="manual">
+          <section id="workflow">
+            <h2>操作手册</h2>
+            <p class="chapter-intro">主线示例是一页财务仪表盘 <code>/dashboard</code>。目标是让用户先看清总余额，再理解本月收支，最后找到并筛选交易流水。</p>
+            <p><strong>新建界面</strong>从安装和上下文走到方案，再实现和验收。<strong>局部改稿</strong>可以直接从已有界面开始，需要比较改法时再进浏览器迭代。</p>
+            <ol class="flow" role="list" aria-label="开发流程入口">
+              <li><a href="#setup"><span aria-hidden="true">01</span>安装</a></li>
+              <li><a href="#context"><span aria-hidden="true">02</span>上下文</a></li>
+              <li><a href="#design"><span aria-hidden="true">03</span>新建方案</a></li>
+              <li><a href="#refine"><span aria-hidden="true">04</span>已有界面</a></li>
+              <li><a href="#iterate"><span aria-hidden="true">05</span>浏览器迭代</a></li>
+              <li><a href="#verify"><span aria-hidden="true">06</span>验收</a></li>
+            </ol>
+
+            <section id="setup" class="step">
+              <h3 class="step-title"><span class="step-number">01</span>安装和确认</h3>
+              <ol class="action-list">
+                <li>首次使用时，在目标项目根目录运行官方安装器。使用 <code>npx</code> 安装需要 Node.js 18.19 或更高版本。按提示选择 Coding Agent 和安装范围。团队项目先看项目约定，再决定项目级或用户级安装。</li>
+                <li>重载 Agent，在对话里输入 <code>$impeccable</code> 查看可用入口。Codex 使用 <code>$impeccable</code>，使用斜杠指令的工具通常写 <code>/impeccable</code>。终端命令和 Agent 对话指令分别在各自的入口运行。</li>
+                <li>如果启用了自动检测，在 Agent 中检查 <code>$impeccable hooks status</code>，再到宿主工具查看对应 Hook 的信任和启用状态。</li>
+              </ol>
+              <div class="snippet">
+                <div class="snippet-label">在项目根目录的终端运行</div>
+                <pre><code>npx impeccable install</code></pre>
+              </div>
+              <p class="source-line"><a href="https://impeccable.style/tutorials/getting-started/">安装和首次使用</a> · <a href="https://impeccable.style/docs/hooks/">自动设计检查</a></p>
+            </section>
+
+            <section id="context" class="step">
+              <h3 class="step-title"><span class="step-number">02</span>记录项目上下文</h3>
+              <ul class="action-list">
+                <li><a href="#cmd-init"><code>init</code></a> 写 <code>PRODUCT.md</code>。记录受众、要完成的任务、产品事实与约束。检查 Agent 是否把暂定想法写成了产品事实。</li>
+                <li><a href="#cmd-document"><code>document</code></a> 从已实现的页面、组件和样式整理 <code>DESIGN.md</code>。核对字体、配色、间距和组件的实际实现。工具使用的 <code>.impeccable/design.json</code> 元数据也可以用 <code>document</code> 刷新。</li>
+                <li>单页的目标、内容优先级、方向和验收条件放在页面简报，由相应工作流记录到 <code>.impeccable/surfaces/</code>。跨页面长期规则留在产品与设计文档里。</li>
+              </ul>
+              <p class="check"><strong>进入下一步前</strong>明确要保留的行为。例如金额计算方式、流水筛选和既有组件。</p>
+              <p class="source-line"><a href="https://impeccable.style/docs/context/">上下文文件</a> · <a href="https://impeccable.style/docs/design-system/">维护设计系统</a></p>
+            </section>
+
+            <section id="design" class="step">
+              <h3 class="step-title"><span class="step-number">03</span>确定新界面方案</h3>
+              <p>新增整页或整体重做时，先说清楚读者是谁、第一眼需要知道什么、哪些规则必须继承。需要先确认交互和内容结构时，用 <a href="#cmd-shape"><code>shape</code></a> 拿到设计简报。目标已经明确，也可以直接描述要做的界面，进入选方向和实现流程。</p>
+              <div class="snippet">
+                <div class="snippet-label">Codex · 先做设计简报</div>
+                <pre><code>$impeccable shape /dashboard
+给记账用户做月度仪表盘。首屏依次呈现总余额、本月收支和交易流水入口。沿用项目的配色、金额计算和筛选规则。请给出信息结构、窄屏阅读顺序、空状态和验收条件，先交付设计简报。</code></pre>
+              </div>
+              <div class="decision">
+                <div><h4>代码优先 · code-led</h4><p>在代码里实现选定的方向，打开真实页面检查内容、交互和适配。账本、设置页和文档适合从内容和功能出发。</p></div>
+                <div><h4>视觉稿优先 · comp-led</h4><p>有图像生成能力时，可先选定视觉稿，再实现并逐屏对照。适合视觉表达决定成败的落地页或作品展示。</p></div>
+              </div>
+              <p>Impeccable 按页面的作用选择模式。财务仪表盘是 <strong>Operate</strong>，帮助用户完成操作。文档是 <strong>Read</strong>，帮助读者理解。落地页是 <strong>Persuade</strong>，帮助访客作决定。作品展示是 <strong>Experience</strong>，让访客探索内容。同一产品里的不同页面可以使用不同模式。</p>
+              <p>区分小幅扩展、沿用现有系统的新页面和更换视觉风格的重设计。设计选择器出现时，用真实内容核对选项。首屏要读什么、怎样完成任务、窄屏会丢掉什么，这三项应当有明确答案。项目可用 <code>buildPath</code> 记录默认方式，官方文档也说明了选择器中的本次切换。</p>
+              <p class="check"><strong>进入实现前</strong>确认选择的方向和保留项。若拿 Awwwards、The Webby Awards 或 The FWA 的获奖作品作参考，写清借鉴的是哪条具体做法，以及验收时如何检查。</p>
+              <div class="snippet">
+                <div class="snippet-label">Codex · 从已确认的简报实现</div>
+                <pre><code>$impeccable 按刚确认的设计简报实现 /dashboard。
+使用项目现有组件和配色。先实现总余额、本月收支和流水筛选，再补空数据及加载失败状态。打开页面检查宽屏和窄屏，按简报逐项核对。</code></pre>
+              </div>
+              <p class="source-line"><a href="https://impeccable.style/docs/shape/">先写设计简报</a> · <a href="https://impeccable.style/docs/new-work/">新建与重设计</a></p>
+            </section>
+
+            <section id="refine" class="step">
+              <h3 class="step-title"><span class="step-number">04</span>评审和修改已有界面</h3>
+              <ol class="action-list">
+                <li>问题不清楚时，用 <a href="#cmd-critique"><code>critique</code></a> 检查用户怎样读页面、怎样完成任务。先看影响和依据，再选要修的项。</li>
+                <li>问题已经明确时，直接用对应命令。总余额缺少主次用 <a href="#cmd-layout"><code>layout</code></a>，标题字号用 <a href="#cmd-typeset"><code>typeset</code></a>，窄屏截断用 <a href="#cmd-adapt"><code>adapt</code></a>。每轮写明目标、范围、保留项和验收条件。</li>
+                <li>修改后按原任务复验。布局变好后，再看流水筛选、键盘焦点、长金额、空数据和错误状态。跨度较大的变化可以用同一目标重跑评审。</li>
+              </ol>
+              <div class="snippet">
+                <div class="snippet-label">Codex · 找到优先问题</div>
+                <pre><code>$impeccable critique /dashboard
+用户打开页面要先看到总余额。请检查 390 px 和 1440 px 的信息层级，列出优先问题、依据和应保留的设计。这轮只交付评审。</code></pre>
+              </div>
+              <div class="snippet">
+                <div class="snippet-label">Codex · 修复一个明确问题</div>
+                <pre><code>$impeccable adapt /dashboard
+修复窄屏上的金额截断。保留配色、计算方式和筛选流程。检查 390 px 和 1440 px 的总余额、长金额和横向滚动，复测流水筛选，给出截图和结果。</code></pre>
+              </div>
+              <p class="source-line"><a href="https://impeccable.style/docs/improve-design/">改进已有界面</a> · <a href="https://impeccable.style/tutorials/critique-with-overlay/">用可视标注定位问题</a></p>
+            </section>
+
+            <section id="iterate" class="step">
+              <h3 class="step-title"><span class="step-number">05</span>在浏览器里比较方案</h3>
+              <div class="decision">
+                <div><h4>已经知道要改哪一块</h4><p>用 <a href="#cmd-generate"><code>generate</code></a> 指定元素、方向和方案数，直接在页面上比较。</p></div>
+                <div><h4>需要边看边选</h4><p>用 <a href="#cmd-live"><code>live</code></a> 打开本地页面的工具栏。点选元素，写清楚要变什么，再开始生成。</p></div>
+              </div>
+              <div class="snippet">
+                <div class="snippet-label">Codex · 指定比较对象</div>
+                <pre><code>$impeccable generate 为 /dashboard 的余额总览区生成 3 个布局方案。保留金额、现有配色和收支入口。比较总余额的阅读顺序和窄屏下的空间占用。</code></pre>
+              </div>
+              <ol class="action-list">
+                <li>启动目标项目的本地页面，打开应用地址并保持 Agent 会话活跃。工具栏属于开发预览环境。</li>
+                <li>在包含真实内容和相邻组件的页面里比较。选择 <strong>Accept</strong> 会把选中的变体写回源码。选择 <strong>Discard</strong> 会撤回这组预览。</li>
+                <li>查看源码 diff，重新加载页面并跑关键流程。如果预览页面来自生成产物，按工具提示把修改落实到源文件。</li>
+              </ol>
+              <p class="check"><strong>版本差异</strong>上游仓库还记录了 Live Mode 文案直接编辑的 <strong>Apply</strong> 路径。按上游说明，默认回退会在无活跃会话时以宿主权限启动独立 Agent，并跳过审批与沙盒。支持该设置的版本可用 <code>IMPECCABLE_LIVE_COPY_AGENT=chat</code> 限定到活跃会话，或用 <code>off</code> 关闭这项编辑能力。</p>
+              <p class="source-line"><a href="https://impeccable.style/tutorials/iterate-live/">浏览器迭代教程</a> · <a href="https://github.com/pbakaus/impeccable#live-mode">上游 Live Mode 说明</a></p>
+            </section>
+
+            <section id="verify" class="step">
+              <h3 class="step-title"><span class="step-number">06</span>验收和维护</h3>
+              <ol class="action-list">
+                <li>结构稳定后用 <a href="#cmd-polish"><code>polish</code></a> 收尾，统一间距、文字、文案和状态反馈。仍有主流程问题时，先解决主流程。</li>
+                <li>用 <a href="#cmd-audit"><code>audit</code></a> 记录实现问题，包括可访问性、性能和响应式表现。报告中的优先级从 P0 阻断、P1 严重、P2 次要到 P3 细节。按优先级确认修复范围，再对同一目标复查。</li>
+                <li>用 <a href="#cmd-detect"><code>detect</code></a> 做规则扫描。源码扫描适合找代码中可定位的问题，页面扫描可看依赖渲染的现象。结合人工任务验证，例如键盘完成筛选、确认金额完整、检查空数据和加载失败。</li>
+                <li>验收后保留有价值的设计规则和复验记录。发现重复组件可用 <a href="#cmd-extract"><code>extract</code></a> 提炼复用。迁移后路径或配置异常时，用 <a href="#cmd-doctor"><code>doctor</code></a> 查项目设置。</li>
+              </ol>
+              <div class="snippet">
+                <div class="snippet-label">Codex · 验收报告</div>
+                <pre><code>$impeccable audit /dashboard
+检查键盘筛选、可见焦点、长金额、空数据、加载失败和窄屏。按严重程度列出位置、复现条件、影响和修复建议。注明已经实测及无法验证的项目。</code></pre>
+              </div>
+              <p class="check"><strong>交付时记录</strong>页面或组件、运行环境、实测尺寸、已覆盖流程、关键截图、修复前后行为和未验证项。规则扫描、设计评审和真实任务验证各自保留结果。</p>
+              <p class="source-line"><a href="https://impeccable.style/docs/audit/">技术检查</a> · <a href="https://impeccable.style/docs/detector/">规则扫描</a> · <a href="https://impeccable.style/docs/doctor/">排查项目设置</a></p>
+            </section>
+          </section>
+
+          <section class="reference" id="reference">
+            <h2>功能速查</h2>
+            <p class="chapter-intro">按眼前的任务选指令。点指令名可读官方详解。示例中的路径和组件名称可以替换成你项目里的目标。</p>
+            <div class="filter-panel" id="filter-controls" hidden>
+              <div class="field">
+                <label for="command-search">搜索指令或问题</label>
+                <input id="command-search" type="search" placeholder="例如 layout、窄屏、空状态" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="category">功能分类</label>
+                <select id="category">
+                  <option value="">全部功能</option>
+                  <option value="create">创建与规划</option>
+                  <option value="evaluate">评审与检查</option>
+                  <option value="visual">视觉与表达</option>
+                  <option value="simplify">理解与适配</option>
+                  <option value="quality">健壮性与交付</option>
+                  <option value="system">上下文和浏览器迭代</option>
+                  <option value="maintenance">维护与检测</option>
+                </select>
+              </div>
+              <button type="button" class="reset-button" id="reset">重置</button>
+            </div>
+            <p class="filter-status" id="filter-status" role="status" hidden></p>
+
+            <div id="catalog">
+              <section class="command-group" id="create">
+                <h3 class="group-heading">创建与规划 <span lang="en">Create</span></h3>
+                <div class="command" id="cmd-impeccable">
+                  <h4><a href="https://impeccable.style/docs/impeccable/"><code>impeccable</code></a></h4>
+                  <p>说清要做的界面、用户目标和约束。单独调用时，先查看可选下一步。 <code class="example">$impeccable 新建月度仪表盘。首屏先展示总余额。</code></p>
+                </div>
+                <div class="command" id="cmd-shape">
+                  <h4><a href="https://impeccable.style/docs/shape/"><code>shape</code></a></h4>
+                  <p>在实现前明确用户、流程、范围和验收条件，拿到设计简报。 <code class="example">$impeccable shape 月度仪表盘。给出信息结构和窄屏阅读顺序。</code></p>
+                </div>
+              </section>
+
+              <section class="command-group" id="evaluate">
+                <h3 class="group-heading">评审与检查 <span lang="en">Evaluate</span></h3>
+                <div class="command" id="cmd-critique">
+                  <h4><a href="https://impeccable.style/docs/critique/"><code>critique</code></a></h4>
+                  <p>评审体验、信息层级和任务流程，按影响列出问题与证据。适合先判断该改哪里。 <code class="example">$impeccable critique /dashboard。给出影响总余额阅读的优先问题。</code></p>
+                </div>
+                <div class="command" id="cmd-audit">
+                  <h4><a href="https://impeccable.style/docs/audit/"><code>audit</code></a></h4>
+                  <p>检查可访问性、性能、主题与响应式等实现质量，给出可复现发现和修复建议。 <code class="example">$impeccable audit /dashboard。检查键盘、对比度和窄屏。</code></p>
+                </div>
+              </section>
+
+              <section class="command-group" id="visual">
+                <h3 class="group-heading">视觉与表达 <span lang="en">Refine</span></h3>
+                <div class="command" id="cmd-animate">
+                  <h4><a href="https://impeccable.style/docs/animate/"><code>animate</code></a></h4>
+                  <p>用动效表达状态变化、元素关系或操作反馈，并处理减少动态效果偏好。 <code class="example">$impeccable animate 筛选面板的展开和收起。</code></p>
+                </div>
+                <div class="command" id="cmd-bolder">
+                  <h4><a href="https://impeccable.style/docs/bolder/"><code>bolder</code></a></h4>
+                  <p>加强过于平淡的界面。用尺度、构图或对比让重点更明显。 <code class="example">$impeccable bolder 余额总览区。让总余额更突出。</code></p>
+                </div>
+                <div class="command" id="cmd-colorize">
+                  <h4><a href="https://impeccable.style/docs/colorize/"><code>colorize</code></a></h4>
+                  <p>用颜色区分信息、动作或状态，检查对比度和颜色以外的区分方式。 <code class="example">$impeccable colorize 收支摘要。让收入和支出更易区分。</code></p>
+                </div>
+                <div class="command" id="cmd-delight">
+                  <h4><a href="https://impeccable.style/docs/delight/"><code>delight</code></a></h4>
+                  <p>让关键时刻有恰当的反馈或个性，例如完成首个任务。 <code class="example">$impeccable delight 首次记账成功的反馈。</code></p>
+                </div>
+                <div class="command" id="cmd-layout">
+                  <h4><a href="https://impeccable.style/docs/layout/"><code>layout</code></a></h4>
+                  <p>调整分组、位置、间距和阅读顺序，从结构上突出最重要的信息。 <code class="example">$impeccable layout /dashboard。先展示总余额，再显示收支和流水。</code></p>
+                </div>
+                <div class="command" id="cmd-overdrive">
+                  <h4><a href="https://impeccable.style/docs/overdrive/"><code>overdrive</code></a></h4>
+                  <p>为需要强视觉表达的界面尝试更激进的构图或表现手法，并检查性能和可用性。 <code class="example">$impeccable overdrive 年度账单回顾的开场。</code></p>
+                </div>
+                <div class="command" id="cmd-quieter">
+                  <h4><a href="https://impeccable.style/docs/quieter/"><code>quieter</code></a></h4>
+                  <p>降低颜色、描边、强调样式等视觉噪声，把注意力留给主任务。 <code class="example">$impeccable quieter 流水列表。减弱次要标签。</code></p>
+                </div>
+                <div class="command" id="cmd-typeset">
+                  <h4><a href="https://impeccable.style/docs/typeset/"><code>typeset</code></a></h4>
+                  <p>整理字体、字号、行距与文字层级，让标题、正文和数据更容易读。 <code class="example">$impeccable typeset 总览区。清楚区分标题、金额和辅助说明。</code></p>
+                </div>
+              </section>
+
+              <section class="command-group" id="simplify">
+                <h3 class="group-heading">理解与适配 <span lang="en">Simplify</span></h3>
+                <div class="command" id="cmd-adapt">
+                  <h4><a href="https://impeccable.style/docs/adapt/"><code>adapt</code></a></h4>
+                  <p>适配不同屏幕、输入方式或平台，重点检查窄屏重排、溢出和触控。 <code class="example">$impeccable adapt /dashboard。检查 390 px 下的长金额和横向滚动。</code></p>
+                </div>
+                <div class="command" id="cmd-clarify">
+                  <h4><a href="https://impeccable.style/docs/clarify/"><code>clarify</code></a></h4>
+                  <p>改进按钮、提示和报错，让用户看懂当前状态和下一步。 <code class="example">$impeccable clarify 流水导入失败的提示。写清原因和重试入口。</code></p>
+                </div>
+                <div class="command" id="cmd-distill">
+                  <h4><a href="https://impeccable.style/docs/distill/"><code>distill</code></a></h4>
+                  <p>去掉重复信息、无用装饰或多余操作，保留重要内容和关键路径。 <code class="example">$impeccable distill 流水顶部的工具栏。突出日期筛选。</code></p>
+                </div>
+              </section>
+
+              <section class="command-group" id="quality">
+                <h3 class="group-heading">健壮性与交付 <span lang="en">Harden</span></h3>
+                <div class="command" id="cmd-harden">
+                  <h4><a href="https://impeccable.style/docs/harden/"><code>harden</code></a></h4>
+                  <p>处理空数据、加载失败、长文本、网络异常和国际化等边界情况。 <code class="example">$impeccable harden 流水列表。检查空状态、重试和超长商户名称。</code></p>
+                </div>
+                <div class="command" id="cmd-onboard">
+                  <h4><a href="https://impeccable.style/docs/onboard/"><code>onboard</code></a></h4>
+                  <p>设计首次使用、引导和初始空状态，帮助用户完成第一件有价值的事。 <code class="example">$impeccable onboard 新账本。帮助用户记下第一笔支出。</code></p>
+                </div>
+                <div class="command" id="cmd-optimize">
+                  <h4><a href="https://impeccable.style/docs/optimize/"><code>optimize</code></a></h4>
+                  <p>定位加载慢、交互延迟或渲染卡顿的原因，测量修复前后的表现。 <code class="example">$impeccable optimize 流水筛选。测量有大量记录时的交互延迟。</code></p>
+                </div>
+                <div class="command" id="cmd-polish">
+                  <h4><a href="https://impeccable.style/docs/polish/"><code>polish</code></a></h4>
+                  <p>在结构稳定后收尾，统一对齐、间距、文字和交互反馈，复测主流程。 <code class="example">$impeccable polish /dashboard。打磨间距、对齐和状态反馈。</code></p>
+                </div>
+              </section>
+
+              <section class="command-group" id="system">
+                <h3 class="group-heading">上下文和浏览器迭代 <span lang="en">System</span></h3>
+                <div class="command" id="cmd-document">
+                  <h4><a href="https://impeccable.style/docs/document/"><code>document</code></a></h4>
+                  <p>从现有实现提取视觉系统，记录或更新 DESIGN.md。 <code class="example">$impeccable document 从已发布页面记录字体、配色和组件规则。</code></p>
+                </div>
+                <div class="command" id="cmd-extract">
+                  <h4><a href="https://impeccable.style/docs/extract/"><code>extract</code></a></h4>
+                  <p>识别重复出现的组件和样式，提炼为可复用的组件或设计变量。 <code class="example">$impeccable extract 多个页面复用的金额摘要。</code></p>
+                </div>
+                <div class="command" id="cmd-generate">
+                  <h4><a href="https://impeccable.style/docs/generate/"><code>generate</code></a></h4>
+                  <p>指定元素、变化方向和数量，在实际页面比较变体。默认三案，可显式指定。 <code class="example">$impeccable generate 给余额总览生成 3 个布局方案。</code></p>
+                </div>
+                <div class="command" id="cmd-init">
+                  <h4><a href="https://impeccable.style/docs/init/"><code>init</code></a></h4>
+                  <p>确认产品受众、目标和约束，写入 PRODUCT.md。 <code class="example">$impeccable init</code></p>
+                </div>
+                <div class="command" id="cmd-live">
+                  <h4><a href="https://impeccable.style/docs/live/"><code>live</code></a></h4>
+                  <p>在运行的本地页面点选元素、标注并迭代。接受变体后检查源码改动。 <code class="example">$impeccable live</code></p>
+                </div>
+              </section>
+
+              <section class="command-group" id="maintenance">
+                <h3 class="group-heading">维护与检测</h3>
+                <div class="command" id="cmd-install">
+                  <h4><a href="https://impeccable.style/tutorials/getting-started/"><code>install</code></a></h4>
+                  <p>在终端安装。官方 npx 安装可以用 npx impeccable update 更新。插件安装走对应插件管理入口。 <code class="example">npx impeccable install</code></p>
+                </div>
+                <div class="command" id="cmd-hooks">
+                  <h4><a href="https://impeccable.style/docs/hooks/"><code>hooks</code></a></h4>
+                  <p>查看、启用或停用项目的编辑时检测。宿主工具也需要允许相应 Hook 运行。 <code class="example">$impeccable hooks status</code></p>
+                </div>
+                <div class="command" id="cmd-doctor">
+                  <h4><a href="https://impeccable.style/docs/doctor/"><code>doctor</code></a></h4>
+                  <p>排查上下文、配置和 Hook 失配。可自动应用机械迁移，使用后查看工作区改动。 <code class="example">$impeccable doctor</code></p>
+                </div>
+                <div class="command" id="cmd-detect">
+                  <h4><a href="https://impeccable.style/docs/detector/"><code>detect</code></a></h4>
+                  <p>在终端扫描源码或渲染后的网页。退出码 0 表示无主要发现，2 表示有主要发现，1 表示有目标扫描失败。 <code class="example">npx impeccable detect --json src/</code></p>
+                </div>
+                <div class="command" id="cmd-ignores">
+                  <h4><a href="https://impeccable.style/docs/config/"><code>ignores</code></a></h4>
+                  <p>为确认有意的设计记录例外，优先限制到具体规则、文件或值，并注明原因。 <code class="example">npx impeccable ignores add-value overused-font Inter --reason "品牌字体"</code></p>
+                </div>
+                <div class="command" id="cmd-pin">
+                  <h4><a href="https://impeccable.style/docs/impeccable/#not-sure-where-to-start"><code>pin / unpin</code></a></h4>
+                  <p>创建或移除常用命令的快捷入口，处理逻辑仍来自主技能。 <code class="example">$impeccable pin critique</code></p>
+                </div>
+              </section>
+            </div>
+            <p class="source-line">旧资料里的 <code>teach</code> 是 <code>init</code> 的别名。<code>craft</code> 已弃用，新建界面可直接在 <code>$impeccable</code> 后描述任务。 <a href="https://impeccable.style/docs/new-work/">新建与重设计</a></p>
+          </section>
+
+          <section class="sources" id="sources">
+            <h2>依据与适用版本</h2>
+            <p>资料核对日期为 <time datetime="2026-11-22">2026 年 11 月 22 日</time>。指令以官方在线索引为主，并对照本机技能 <code>4.8.0</code> 的指令表。示例面向 Codex 和 Web 项目。原生 iOS 或 Android 项目应按平台使用相应的 <code>audit</code> 和 <code>adapt</code> 指南。</p>
+            <h3>值得留意的上游更新</h3>
+            <ul>
+              <li><code>4.9.0</code> 增加了 Codex 对 Shell 写入的检测，并引入审计报告保存。从该版起，已登录的 CLI 还可同步设计资料。团队启用同步前，可按更新日志核对哪些报告或文档会上送。</li>
+              <li><code>4.10.0</code> 增加了长版 <code>DESIGN.md</code> 的按需读取、<code>animate</code> 的动效采证和 CLI 的 <code>shot</code> 页面截图。使用前先核对已装技能和 CLI 的版本。</li>
+            </ul>
+            <ul>
+              <li><a href="https://impeccable.style/docs/#command-reference">官方指令索引</a> · <a href="https://impeccable.style/changelog/">更新日志</a> · <a href="https://github.com/pbakaus/impeccable">GitHub 仓库</a></li>
+              <li><a href="https://impeccable.style/docs/context/">上下文文件</a> · <a href="https://impeccable.style/docs/config/">配置与例外</a> · <a href="https://impeccable.style/docs/doctor/">项目设置诊断</a></li>
+              <li><a href="https://impeccable.style/docs/new-work/">新建与重设计</a> · <a href="https://impeccable.style/docs/improve-design/">改进已有界面</a> · <a href="https://impeccable.style/tutorials/iterate-live/">浏览器迭代教程</a></li>
+            </ul>
+            <p class="source-line">正文、指令和示例可离线阅读。打开官方链接时需要联网。</p>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>Impeccable 中文手册</p>
+      <a href="#top">回到页首</a>
+    </footer>
+  </div>
+
+  <script>
+    const search = document.querySelector('#command-search');
+    const category = document.querySelector('#category');
+    const reset = document.querySelector('#reset');
+    const status = document.querySelector('#filter-status');
+    const groups = [...document.querySelectorAll('.command-group')].map((section) => ({
+      section,
+      entries: [...section.querySelectorAll('.command')].map((element) => ({
+        element,
+        searchText: element.textContent.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ')
+      }))
+    }));
+    const total = groups.reduce((count, group) => count + group.entries.length, 0);
+
+    function filterCommands() {
+      const terms = search.value.normalize('NFKC').toLowerCase().trim().split(/\s+/).filter(Boolean);
+      let shown = 0;
+
+      for (const { section, entries } of groups) {
+        const inCategory = !category.value || section.id === category.value;
+        let sectionCount = 0;
+        for (const { element, searchText } of entries) {
+          const matches = inCategory && terms.every((term) => searchText.includes(term));
+          element.hidden = !matches;
+          if (matches) sectionCount += 1;
+        }
+        section.hidden = sectionCount === 0;
+        shown += sectionCount;
+      }
+
+      status.textContent = shown
+        ? `显示 ${shown} / ${total} 条指令和工具`
+        : '没有符合条件的指令。试试其他关键词，或重置筛选。';
+    }
+
+    function resetFilters() {
+      search.value = '';
+      category.value = '';
+      filterCommands();
+    }
+
+    search.addEventListener('input', (event) => {
+      if (!event.isComposing) filterCommands();
+    });
+    search.addEventListener('compositionend', filterCommands);
+    category.addEventListener('change', filterCommands);
+    reset.addEventListener('click', () => {
+      resetFilters();
+      search.focus();
+    });
+
+    const contents = [...document.querySelectorAll('.contents a')];
+
+    function revealLinkedEntry(hash) {
+      const target = hash && document.getElementById(hash.slice(1));
+      if (target && (target.hidden || target.closest('.command-group[hidden]'))) resetFilters();
+    }
+
+    function updateLocation() {
+      const hash = location.hash;
+      revealLinkedEntry(hash);
+      const categoryId = hash.startsWith('#cmd-')
+        ? document.getElementById(hash.slice(1))?.closest('.command-group')?.id
+        : null;
+
+      for (const link of contents) {
+        if (link.hash === hash || (categoryId && link.hash === `#${categoryId}`)) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    }
+
+    // Reveal a filtered destination before the browser scrolls to its anchor.
+    document.addEventListener('click', (event) => {
+      const link = event.target.closest('a[href^="#"]');
+      if (link) revealLinkedEntry(link.hash);
+    });
+    addEventListener('hashchange', () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const wasHidden = target?.hidden || target?.closest('.command-group[hidden]');
+      updateLocation();
+      if (wasHidden) target.scrollIntoView();
+    });
+
+    document.querySelector('#filter-controls').hidden = false;
+    status.hidden = false;
+    filterCommands();
+    updateLocation();
+
+    for (const snippet of document.querySelectorAll('.snippet')) {
+      const label = snippet.querySelector('.snippet-label');
+      const source = snippet.querySelector('code');
+      const action = document.createElement('span');
+      const feedback = document.createElement('span');
+      const button = document.createElement('button');
+      let feedbackTimer;
+
+      action.className = 'snippet-action';
+      feedback.setAttribute('role', 'status');
+      button.className = 'copy-button';
+      button.type = 'button';
+      button.textContent = '复制';
+      button.setAttribute('aria-label', `复制「${label.textContent.split('·').at(-1).trim()}」`);
+      action.append(feedback, button);
+      label.append(action);
+
+      button.addEventListener('click', async () => {
+        clearTimeout(feedbackTimer);
+        try {
+          await navigator.clipboard.writeText(source.textContent.trim());
+          feedback.textContent = '已复制';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          feedback.textContent = '已选中，请手动复制';
+        }
+        feedbackTimer = setTimeout(() => { feedback.textContent = ''; }, 3500);
+      });
+    }
+  </script>
+</body>
+</html>
