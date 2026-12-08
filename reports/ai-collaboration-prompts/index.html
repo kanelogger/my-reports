@@ -510,7 +510,83 @@ th:first-child, td:first-child { padding-left: 0; }
 .writing-step h2 span { color: var(--accent); font: 680 .78em var(--mono); }
 .writing-step p { margin-top: .95rem; line-height: 1.85; }
 .writing-step .prompt { margin-top: 1rem; padding: .85rem 1.2rem 1.1rem; border-radius: 8px; background: #1c302f; color: #f2f5e7; }
+.story-note {
+  position: relative;
+  margin-block: 1.5rem;
+  color: #392f1d;
+  background: linear-gradient(155deg, #fff4b8, #f6e39a);
+  border: 1px solid #d5bf7d;
+  border-radius: 2px 3px 10px 3px;
+  box-shadow: 1px 4px 10px #30281325, 0 1px 2px #3028131c;
+}
+.story-note::before {
+  content: "";
+  position: absolute;
+  inset: -.45rem auto auto 1.2rem;
+  width: 3.35rem;
+  height: .85rem;
+  background: #d9bf83c9;
+  transform: rotate(-5deg);
+  pointer-events: none;
+}
+.story-note summary { padding: .85rem 1.15rem .7rem; font-weight: 700; }
+.story-note summary::marker { color: #846320; }
+.story-note summary small { display: block; margin-block: .2rem 0; font-size: .9rem; font-weight: 500; }
+.story-note-text { margin: 0 1rem 1rem; padding: .65rem .3rem .1rem 0; border-top: 1px solid #c7b274; scrollbar-color: #a58b4e transparent; }
+.story-note-text p { margin: 0; font-size: .96rem; line-height: 1.8; }
+.story-note-text p + p { margin-block-start: .8rem; }
+.story-note :focus-visible { outline-color: #684a18; }
+@media screen {
+  .enhanced .story-note {
+    position: fixed;
+    z-index: 4;
+    inset-inline-end: max(1rem, env(safe-area-inset-right));
+    inset-block-end: max(1rem, env(safe-area-inset-bottom));
+    width: fit-content;
+    max-width: calc(100% - 2rem);
+    margin: 0;
+  }
+  .enhanced .story-note[open] { width: 22rem; }
+  .enhanced .story-note summary {
+    position: relative;
+    padding-inline-end: 2.6rem;
+    cursor: grab;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  .enhanced .story-note summary::after {
+    content: "";
+    position: absolute;
+    inset: 1.1rem .9rem auto auto;
+    width: 12px;
+    height: 18px;
+    background: radial-gradient(circle, #846320 1.2px, transparent 1.5px) 0 0 / 6px 6px;
+  }
+  .enhanced .story-note.is-dragging summary { cursor: grabbing; }
+  .enhanced .story-note-text { max-height: 45dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .enhanced #writing-edit { padding-block-end: 5.5rem; }
+}
+@media screen and (min-width: 64rem) {
+  .enhanced .writing-layout:has(#writing-edit:not([hidden])) {
+    --story-note-width: clamp(17rem, 26vw, 22rem);
+    width: min(100%, 72rem);
+    padding-inline-end: calc(var(--story-note-width) + 2.5rem);
+  }
+  .enhanced .story-note, .enhanced .story-note[open] {
+    inset-block: clamp(1.5rem, 18vh, 9.5rem) auto;
+    inset-inline-end: max(3.5vw, calc((100% - 72rem) / 2));
+    width: var(--story-note-width);
+  }
+  .enhanced .story-note-text { max-height: min(62dvh, 34rem); }
+  .enhanced #writing-edit { padding-block-end: 0; }
+}
+@media screen {
+  .enhanced .story-note.is-positioned { inset: var(--note-top) auto auto var(--note-left); }
+}
 @media print {
+  .story-note { border: 1px solid #aaa; box-shadow: none; background: white; color: black; }
+  .story-note::before { display: none; }
   .writing-layout { width: 100%; padding: 0; }
   .writing-overview { margin-bottom: 1rem; }
   .writing-overview nav { display: none; }
@@ -1407,6 +1483,19 @@ th:first-child, td:first-child { padding-left: 0; }
           </section>
           <section class="writing-step" id="writing-edit" aria-labelledby="writing-edit-title">
             <h2 id="writing-edit-title"><span>4.</span> 新开会话，让 AI 当编辑。</h2>
+            <details class="story-note" open>
+              <summary title="拖动标题移动便签，或用方向键微调">写作便利贴<small>讲故事时的“想”动词</small></summary>
+              <div class="story-note-text" tabindex="0" role="region" aria-label="便利贴全文">
+                <p>如果是讲故事，不能用“想”动词。这包括：觉得，知道，明白，懂得，相信，想要，记得，想象，欲求，还有其他那一百个你喜欢用的词。这张单子还包括 爱和恨。它也包括：是和有。</p>
+                <p>比起写你的角色知道什么事，你现在必须提供细节，让读者知道那些事。比起写一个角色想要什么东西，你现在必须描述那个东西，让读者也想要它。</p>
+                <p>简单来说，没有捷径了。只有具体的感官细节动作，气味，味道，声音，以及感觉。</p>
+                <p>思考是抽象的，了解和相信是无形的，如果只展现出物理活动和角色的细节，让读者去执行思考和了解，以及爱与恨的话，故事会更有力。</p>
+                <p>别告诉读者“丽莎恨汤姆。”作为代替，像法庭上的律师一样据理力争，用细节说话。展示出每一件证据，比如说：“点名时，在老师叫到汤姆的名字之后的一喘气之间，在他应答之前的那个瞬间，就在那时，丽莎会小声叫出讨厌鬼。就在汤姆说到的时候。”</p>
+                <p>一个独自一人的角色必须进入幻想或回忆中，但即便那样你也不能用“想”动词，或者任何它的抽象动词亲戚们。哦，你可以忘掉忘记和记得这两个词了。</p>
+                <p>读一遍你的作品，圈出每一个“想”动词来。然后，找到消灭他们的办法。通过分解它来消灭它。</p>
+                <p>然后，读一些已出版的小说，做相同的事。不要手下留情。找到他们。那之后，找到重写他们的方式，让他们变得更有力。</p>
+              </div>
+            </details>
             <p>写完初稿，新开对话，把初稿发过去直接问:</p>
             <figure class="prompt">
               <figcaption>听读者反馈</figcaption>
@@ -1427,6 +1516,22 @@ th:first-child, td:first-child { padding-left: 0; }
 你认为我在主张什么？你会跳过哪一段？哪里语法别扭、比喻用得太多，或者读起来不顺？
 把每一处含糊其辞的话、每一个“非常”、每一句只是在预告下一句的话都标出来。</pre>
             </figure>
+            <figure class="prompt">
+              <figcaption>检查行文逻辑</figcaption>
+              <pre>文章读起来逻辑通顺吗？</pre>
+            </figure>
+            <figure class="prompt">
+              <figcaption>用长短句写出韵律</figcaption>
+              <pre>写出音乐感。尽量写短句。写作应该长短结合，像写曲子，让读者从视觉上和听觉上感觉到韵律。</pre>
+            </figure>
+            <figure class="prompt">
+              <figcaption>删去“我认为”等措辞</figcaption>
+              <pre>删掉“我认为”、“我觉得”、“我相信”等。为什么？你写的本来就代表你的观点，不需要再重申，这些词会弱化你文章的可信度</pre>
+            </figure>
+            <figure class="prompt">
+              <figcaption>检查技术文章的论证和证据</figcaption>
+              <pre>【技术】每个论证是否都支持论点？每个论证是否恰当的展开，有资料或外部证据支持？</pre>
+            </figure>
           </section>
         </div>
       </div>
@@ -1442,6 +1547,10 @@ th:first-child, td:first-child { padding-left: 0; }
   const shortcuts = document.getElementById('development-shortcuts');
   const skip = document.querySelector('.skip-link');
   const stepNav = document.querySelector('#writing nav');
+  const storyNote = document.querySelector('#writing-edit .story-note');
+  const wideScreen = window.matchMedia('(min-width: 64rem)');
+  storyNote.open = wideScreen.matches;
+  wideScreen.addEventListener('change', event => { storyNote.open = event.matches; });
   const steps = [...stepNav.querySelectorAll('a')].map(link => {
     const section = document.getElementById(link.hash.slice(1));
     link.setAttribute('aria-controls', section.id);
@@ -1508,6 +1617,62 @@ th:first-child, td:first-child { padding-left: 0; }
   });
   window.addEventListener('hashchange', syncScene);
   syncScene();
+})();
+
+(() => {
+  const note = document.querySelector('.story-note');
+  const handle = note.querySelector('summary');
+  let grip = null;
+  let dragged = false;
+
+  function moveTo(left, top) {
+    const viewport = document.documentElement;
+    const x = Math.max(0, Math.min(left, viewport.clientWidth - note.offsetWidth));
+    const y = Math.max(0, Math.min(top, viewport.clientHeight - note.offsetHeight));
+    note.style.setProperty('--note-left', x + 'px');
+    note.style.setProperty('--note-top', y + 'px');
+    note.classList.add('is-positioned');
+  }
+
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    const rect = note.getBoundingClientRect();
+    grip = { x: event.clientX, y: event.clientY, left: rect.left, top: rect.top };
+    dragged = false;
+    handle.setPointerCapture(event.pointerId);
+  });
+  handle.addEventListener('pointermove', event => {
+    if (!grip || !handle.hasPointerCapture(event.pointerId)) return;
+    const dx = event.clientX - grip.x;
+    const dy = event.clientY - grip.y;
+    if (!dragged && Math.hypot(dx, dy) < 4) return;
+    dragged = true;
+    note.classList.add('is-dragging');
+    moveTo(grip.left + dx, grip.top + dy);
+  });
+  handle.addEventListener('lostpointercapture', () => {
+    grip = null;
+    note.classList.remove('is-dragging');
+  });
+  handle.addEventListener('click', event => {
+    if (dragged && event.detail > 0) event.preventDefault();
+    dragged = false;
+  });
+  handle.addEventListener('keydown', event => {
+    const step = { ArrowLeft: [-16, 0], ArrowRight: [16, 0], ArrowUp: [0, -16], ArrowDown: [0, 16] }[event.key];
+    if (!step || event.altKey || event.ctrlKey || event.metaKey) return;
+    event.preventDefault();
+    const rect = note.getBoundingClientRect();
+    moveTo(rect.left + step[0], rect.top + step[1]);
+  });
+
+  function keepInView() {
+    if (!note.classList.contains('is-positioned') || !note.offsetWidth) return;
+    const rect = note.getBoundingClientRect();
+    moveTo(rect.left, rect.top);
+  }
+  new ResizeObserver(keepInView).observe(note);
+  window.addEventListener('resize', keepInView);
 })();
 
 (() => {
